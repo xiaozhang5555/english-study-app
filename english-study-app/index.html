@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f3">
+    <meta name="description" content="面向英语六级和考研英语一的阅读、长难句、翻译与写作练习。">
+    <title>词阶 — 英语能力训练</title>
+    <link rel="stylesheet" href="styles.css?v=reading-mode-1">
+    <script src="config.js" defer></script>
+    <script src="app.js?v=reading-mode-1" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" data-action="home" aria-label="词阶首页">
+          <span class="brand-mark">阶</span>
+          <span class="brand-copy"><strong>词阶</strong><small>ENGLISH STUDY LAB</small></span>
+        </a>
+        <nav class="main-nav" aria-label="主导航">
+          <button class="nav-link is-active" data-action="home">练习主页</button>
+          <button class="nav-link" data-action="review">错题回顾 <span id="nav-error-count" class="nav-count">0</span></button>
+          <button class="nav-link" data-action="progress">学习进度</button>
+          <button class="nav-link" data-action="builder">题目工坊</button>
+          <button class="nav-link" data-action="resources">资料来源</button>
+        </nav>
+        <div class="topbar-note"><span class="online-dot"></span> 专注练习中</div>
+      </header>
+
+      <main id="app" class="page-content" tabindex="-1"></main>
+      <footer class="footer"><span>词阶 · 把难句拆开，把进步看见</span><span>练习记录仅保存在当前浏览器</span></footer>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

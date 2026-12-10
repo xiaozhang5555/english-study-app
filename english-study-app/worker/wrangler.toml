@@ -1,0 +1,24 @@
+name = "ci-jie-api"
+main = "src/index.js"
+compatibility_date = "2025-11-01"
+
+# 只放行你的网站域名（多个用逗号分隔）。
+# 想在本地 http://localhost:8000 预览调试，就把这一行写成：
+# ALLOWED_ORIGINS = "https://xiaozhang5555.github.io,http://localhost:8000"
+[vars]
+AI_PROVIDER = "deepseek"
+AI_MODEL = "deepseek-flash"
+AI_THINKING = "disabled"
+ALLOWED_ORIGINS = "https://xiaozhang5555.github.io"
+RATE_LIMIT_PER_MINUTE = "6"
+RATE_LIMIT_PER_DAY = "40"
+GLOBAL_DAILY_LIMIT = "400"
+
+# 密钥不要写在这个文件里，用命令行设置：
+#   npx wrangler secret put AI_API_KEY
+#
+# 想要更准确的频率限制（Cache 计数在多机房之间不共享），
+# 先 `npx wrangler kv namespace create RATE_KV`，再取消下面三行注释：
+# [[kv_namespaces]]
+# binding = "RATE_KV"
+# id = "<把命令输出的 id 填这里>"
