@@ -185,6 +185,20 @@ a { color: inherit; text-decoration: none; }
 .source-links a { display: flex; justify-content: space-between; align-items: center; padding: 10px 11px; border: 1px solid #edf0ea; border-radius: 8px; color: var(--green); font-size: 10px; font-weight: 700; }
 .source-links a:hover { border-color: #bed0b9; background: #f7faf6; }
 .source-footnote { margin: 14px 0 0; color: #98a199; font-size: 9px; }
+.builder-notice { display: grid; gap: 6px; margin-top: 18px; padding: 14px 16px; border: 1px solid #e8dfc7; border-radius: 10px; background: #fffaf0; color: #6a5a36; font-size: 10px; line-height: 1.7; }
+.builder-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 14px; align-items: start; margin-top: 14px; }
+.builder-card { min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 13px; background: #fff; }
+.builder-card h2 { margin: 0 0 13px; font-size: 14px; }
+.builder-help { margin: 0 0 13px; color: var(--muted); font-size: 10px; line-height: 1.75; }
+.builder-field { display: grid; gap: 7px; margin: 15px 0; color: #536057; font-size: 10px; font-weight: 700; }
+.builder-field input, .builder-field select { width: 100%; min-height: 38px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fcfdfa; color: var(--ink); font-size: 11px; }
+.builder-field input[type="file"] { padding: 7px; }
+.builder-field small { color: #8b958d; font-size: 9px; font-weight: 400; }
+.builder-source { min-height: 220px; }
+.builder-output { min-height: 425px; font-size: 10px; }
+.builder-meta { display: flex; justify-content: space-between; gap: 10px; color: #89938b; font-size: 9px; }
+.builder-meta [role="status"] { color: var(--green); text-align: right; }
+.builder-copy { margin-top: 11px; }
 .toast { position: fixed; bottom: 22px; left: 50%; z-index: 5; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; padding: 10px 15px; border-radius: 8px; background: #24352b; color: #fff; box-shadow: var(--shadow); font-size: 11px; transition: .2s; }
 .toast.is-visible { transform: translate(-50%, 0); opacity: 1; }
 
@@ -228,6 +242,7 @@ a { color: inherit; text-decoration: none; }
   .type-card { min-height: 143px; padding: 14px 13px; }
   .type-card h3 { margin-top: 10px; }
   .dashboard-grid, .two-panels { grid-template-columns: 1fr; }
+  .builder-layout { grid-template-columns: 1fr; }
   .dashboard-grid { margin-top: 17px; }
   .practice-layout { display: flex; flex-direction: column; }
   .practice-main { width: 100%; }
