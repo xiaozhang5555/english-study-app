@@ -174,6 +174,17 @@ a { color: inherit; text-decoration: none; }
 .level-table th, .level-table td { padding: 11px 7px; border-bottom: 1px solid #eef0ec; text-align: left; }
 .level-table th { color: #919b93; font-weight: 500; }
 .level-table td:last-child, .level-table th:last-child { text-align: right; }
+.source-notice { margin: 22px 0 15px; padding: 16px 18px; border: 1px solid #e8dfc7; border-radius: 11px; background: #fffaf0; color: #6a5a36; }
+.source-notice strong { font-size: 11px; }
+.source-notice p { margin: 7px 0 0; font-size: 10px; line-height: 1.8; }
+.source-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.source-card { padding: 21px; border: 1px solid var(--line); border-radius: 13px; background: #fff; }
+.source-card h2 { margin: 15px 0 7px; font-size: 14px; line-height: 1.6; }
+.source-card > p { min-height: 34px; margin: 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
+.source-links { display: grid; gap: 8px; margin-top: 17px; }
+.source-links a { display: flex; justify-content: space-between; align-items: center; padding: 10px 11px; border: 1px solid #edf0ea; border-radius: 8px; color: var(--green); font-size: 10px; font-weight: 700; }
+.source-links a:hover { border-color: #bed0b9; background: #f7faf6; }
+.source-footnote { margin: 14px 0 0; color: #98a199; font-size: 9px; }
 .toast { position: fixed; bottom: 22px; left: 50%; z-index: 5; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; padding: 10px 15px; border-radius: 8px; background: #24352b; color: #fff; box-shadow: var(--shadow); font-size: 11px; transition: .2s; }
 .toast.is-visible { transform: translate(-50%, 0); opacity: 1; }
 
@@ -232,6 +243,8 @@ a { color: inherit; text-decoration: none; }
   .aside-meta { margin: 7px 0; }
   .tip-box { grid-column: 1 / -1; margin-top: 8px; }
   .progress-hero { grid-template-columns: 1fr; }
+  .source-grid { grid-template-columns: 1fr; }
+  .source-card > p { min-height: 0; }
   .review-card { padding: 15px; grid-template-columns: 1fr; }
   .review-actions { grid-column: 1; grid-row: auto; }
   .review-card p { grid-column: 1; }

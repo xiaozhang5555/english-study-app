@@ -136,6 +136,28 @@ const TYPE_META = {
   writing: { label: "写作训练", icon: "✎", description: "按任务、结构和语言进行自检" }
 };
 const LEVEL_META = { cet6: { label: "英语六级", badge: "CET-6" }, grad: { label: "考研英语一", badge: "POSTGRAD I" } };
+const SOURCE_CATALOG = [
+  {
+    level: "英语六级",
+    organization: "中国教育考试网 · 全国大学英语四、六级考试",
+    description: "官方考试动态、考试大纲与考核内容入口。",
+    links: [
+      { label: "CET 官方入口", url: "https://cet.neea.edu.cn/" },
+      { label: "考试大纲", url: "https://cet.neea.edu.cn/html1/folder/16113/1588-1.htm" },
+      { label: "考核内容", url: "https://cet.neea.edu.cn/html1/category/16123/192-1.htm" }
+    ]
+  },
+  {
+    level: "考研英语一",
+    organization: "中国研究生招生信息网 · 研招网",
+    description: "官方研考资讯与教育部政策入口；未确认有公开的近年英语一试题全文归档。",
+    links: [
+      { label: "研招网官方入口", url: "https://yz.chsi.com.cn/" },
+      { label: "考研资讯", url: "https://yz.chsi.com.cn/kyzx/" },
+      { label: "教育部政策", url: "https://yz.chsi.com.cn/kyzx/jybzc/" }
+    ]
+  }
+];
 const STORAGE_KEY = "ci-jie-study-v1";
 const app = document.querySelector("#app");
 const toast = document.querySelector("#toast");
@@ -228,6 +250,7 @@ function render() {
   if (activeView === "practice") renderPractice();
   else if (activeView === "review") renderReview();
   else if (activeView === "progress") renderProgress();
+  else if (activeView === "resources") renderResources();
   else renderHome();
 }
 
@@ -528,6 +551,26 @@ function renderProgress() {
     </section>`;
 }
 
+function renderResources() {
+  app.innerHTML = `${storageNotice()}
+    <div class="eyebrow">OFFICIAL SOURCE DIRECTORY</div>
+    <h1 class="page-title">历年资料来源</h1>
+    <p class="page-subtitle">按你选择的 2021–2025 年范围整理官方考试信息入口，不在本站转载整套试题原文。</p>
+    <div class="source-notice">
+      <strong>关于历年真题全文</strong>
+      <p>教育考试院与研招网提供考试公告、考试大纲及政策信息；目前无法确认它们公开收录了 2021–2025 年全部英语试题全文。完整历年试题请通过正规出版社或授权渠道获取。本页只链接至官方信息入口，不托管试卷内容。</p>
+    </div>
+    <section class="source-grid" aria-label="官方考试信息来源">
+      ${SOURCE_CATALOG.map((source) => `<article class="source-card">
+        <span class="badge">${source.level}</span>
+        <h2>${source.organization}</h2>
+        <p>${source.description}</p>
+        <div class="source-links">${source.links.map((link) => `<a href="${link.url}" target="_blank" rel="noopener noreferrer">${link.label}<span aria-hidden="true">↗</span></a>`).join("")}</div>
+      </article>`).join("")}
+    </section>
+    <p class="source-footnote">外部链接会在新标签页打开。来源网站的内容和可用性由其运营方负责。</p>`;
+}
+
 function showToast(message) {
   toast.textContent = message;
   toast.classList.add("is-visible");
@@ -567,6 +610,12 @@ document.addEventListener("click", (event) => {
   if (action === "progress") {
     activeView = "progress";
     renderProgress();
+    updateNav();
+    return;
+  }
+  if (action === "resources") {
+    activeView = "resources";
+    renderResources();
     updateNav();
     return;
   }
