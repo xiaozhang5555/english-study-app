@@ -140,9 +140,10 @@ const SOURCE_CATALOG = [
   {
     level: "英语六级",
     organization: "中国教育考试网 · 全国大学英语四、六级考试",
-    description: "官方考试动态、考试大纲与考核内容入口。",
+    description: "官方历年考试动态、考试大纲与考核内容入口。",
     links: [
       { label: "CET 官方入口", url: "https://cet.neea.edu.cn/" },
+      { label: "历年考试动态", url: "https://cet.neea.edu.cn/html1/category/16093/1124-1.htm" },
       { label: "考试大纲", url: "https://cet.neea.edu.cn/html1/folder/16113/1588-1.htm" },
       { label: "考核内容", url: "https://cet.neea.edu.cn/html1/category/16123/192-1.htm" }
     ]
@@ -150,9 +151,10 @@ const SOURCE_CATALOG = [
   {
     level: "考研英语一",
     organization: "中国研究生招生信息网 · 研招网",
-    description: "官方研考资讯与教育部政策入口；未确认有公开的近年英语一试题全文归档。",
+    description: "官方历年研考资讯与教育部政策入口；未确认有公开的英语一试题全文归档。",
     links: [
       { label: "研招网官方入口", url: "https://yz.chsi.com.cn/" },
+      { label: "历年研考动态", url: "https://yz.chsi.com.cn/kyzx/kydt/" },
       { label: "考研资讯", url: "https://yz.chsi.com.cn/kyzx/" },
       { label: "教育部政策", url: "https://yz.chsi.com.cn/kyzx/jybzc/" }
     ]
@@ -555,10 +557,10 @@ function renderResources() {
   app.innerHTML = `${storageNotice()}
     <div class="eyebrow">OFFICIAL SOURCE DIRECTORY</div>
     <h1 class="page-title">历年资料来源</h1>
-    <p class="page-subtitle">按你选择的 2021–2025 年范围整理官方考试信息入口，不在本站转载整套试题原文。</p>
+    <p class="page-subtitle">整理目前可核实的全部年份官方信息入口，不限每日条数，也不在本站转载整套试题原文。</p>
     <div class="source-notice">
       <strong>关于历年真题全文</strong>
-      <p>教育考试院与研招网提供考试公告、考试大纲及政策信息；目前无法确认它们公开收录了 2021–2025 年全部英语试题全文。完整历年试题请通过正规出版社或授权渠道获取。本页只链接至官方信息入口，不托管试卷内容。</p>
+      <p>教育考试院与研招网提供考试动态、考试大纲及政策信息；目前无法确认它们公开收录了全部年份的英语试题全文。完整历年试题请通过正规出版社或授权渠道获取。本页只链接至官方信息入口，不托管试卷内容；新增来源会在核验后加入，不设每日数量上限。</p>
     </div>
     <section class="source-grid" aria-label="官方考试信息来源">
       ${SOURCE_CATALOG.map((source) => `<article class="source-card">
